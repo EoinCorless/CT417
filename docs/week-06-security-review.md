@@ -13,6 +13,9 @@
 - Explicit exclusions: Pen testing, dependency upgrades, architecture 
 	restructuring, no features changed, no registry/cloud/multi-container work.
 
+- Baseline verification: JDK 11, 169 passing tests, successful Docker
+  build and HTTP 200 returning 10 owners.
+
 ## Security workflow
 
 - Workflow: github/workflows/security.yml
@@ -28,8 +31,25 @@
 
 - Normal CI passed.
 
+- Initial Actions run:
+  https://github.com/EoinCorless/CT417/actions/runs/49885205552
+
+- Successful scans establish that the configured analysis
+  completed, not that the application is free of vulnerabilities.
+
 ## Inherited security configuration
+
 - Two alternative security configs (DisableSecurityConfig & BasicAuthenticationConfig)
+
+- application.properties line 36 sets petclinic.security.enable=false.
+
+- DisableSecurityConfig is active by default, using permitAll() and disabling CSRF protection.
+
+- BasicAuthenticationConfig enables authentication and method-level security when selected.
+
+- No other EnableGlobalMethodSecurity declaration was found.
+
+- The unauthenticated owners endpoint returned HTTP 200, supporting this configuration assessment.
 
 ## Finding 1: Logback CVE-2023-6378
 
